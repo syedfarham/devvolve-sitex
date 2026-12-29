@@ -4,3 +4,4 @@
 .case-page-hero{min-height:610px}.case-page-copy{padding-top:64px;padding-bottom:64px}.case-page-scroll{animation:scroll-pulse 2.4s ease-in-out infinite}@keyframes scroll-pulse{0%,100%{opacity:.45}50%{opacity:1}}
 .case-page-rail{display:flex;align-items:center;gap:18px;margin-left:auto;margin-right:24px}.case-page-rail a{font:9px monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--page-muted);text-decoration:none}.case-page-rail a:hover{color:var(--page-mint)}.case-page-section{scroll-margin-top:90px}.case-page-disclosure{scroll-margin-top:90px}
 @media(max-width:900px){.case-page-rail{order:3;width:100%;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--page-line);justify-content:space-between}.case-page-nav{flex-wrap:wrap;gap:12px}}
+.case-page{overflow-x:hidden;overflow-y:auto}
