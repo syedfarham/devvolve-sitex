@@ -23,6 +23,7 @@ function element(tag, className, text) {
 
 function makeCover(study, index) {
   const book = element('div', `case-volume case-${study.cover}`);
+  book.dataset.case = study.id;
   book.setAttribute('aria-hidden', 'true');
   const face = element('div', 'case-face');
   const top = element('div', 'case-cover-top');
@@ -39,13 +40,13 @@ function makeCover(study, index) {
     if (study.cover === 'commerce') {
       const products = element('div', 'case-products');
       products.append(element('i', 'case-vase'), element('i', 'case-vase second'));
-      art.append(products, element('span', 'case-art-caption', 'A STOREFRONT DESIGN EXPLORATION'));
+      art.append(products, element('span', 'case-art-caption', study.coverCaption || 'A STOREFRONT DESIGN EXPLORATION'));
     } else if (study.cover === 'campaign') {
-      art.append(element('span', 'case-type-echo', 'apart.'), element('span', 'case-art-caption', 'A CAMPAIGN DESIGN EXPLORATION'));
+      art.append(element('span', 'case-type-echo', 'apart.'), element('span', 'case-art-caption', study.coverCaption || 'A CAMPAIGN DESIGN EXPLORATION'));
     } else {
       const answer = element('div', 'case-answer');
       answer.append(element('span', '', '⌕  Your expertise. Their next question.'), element('strong', '', 'The answer starts with you.'), element('small', '', 'CONTENT  →  CONTEXT  →  DISCOVERY'));
-      art.append(answer);
+      art.append(answer, element('span', 'case-art-caption', study.coverCaption || 'A DISCOVERY DESIGN EXPLORATION'));
     }
   }
   const bottom = element('div', 'case-cover-bottom');
@@ -75,7 +76,8 @@ function render() {
   section.querySelector('.case-preview-label').textContent = study.preview ? 'DESIGN PREVIEW / NOT A CLIENT CASE STUDY' : 'CLIENT CASE STUDY';
   section.querySelector('.case-counter').textContent = `${String(active + 1).padStart(2, '0')} / ${String(visible.length).padStart(2, '0')}`;
   section.querySelector('.case-live').textContent = `${active + 1} of ${visible.length}: ${study.title}`;
-  open.textContent = study.preview ? 'Explore the study layout ↗' : 'Read the case study ↗';
+  open.textContent = study.preview ? 'Open the case study ↗' : 'Read the case study ↗';
+  open.href = study.page || `case-study-${study.id}.html`;
   visible.forEach((item, index) => {
     const button = element('button', 'case-index-item'); button.type = 'button';
     button.setAttribute('aria-pressed', String(index === active));
@@ -121,39 +123,6 @@ stage.addEventListener('pointerleave', resetTilt);
 reduced.addEventListener('change', resetTilt);
 document.querySelector('#motion').addEventListener('click', resetTilt);
 
-open.addEventListener('click', () => {
-  const study = visible[active]; if (!study) return;
-  trigger = document.activeElement;
-  dialog.querySelector('#case-dialog-title').textContent = study.title;
-  dialog.querySelector('.case-dialog-label').textContent = study.preview ? 'BENCHMARK-INFORMED SCENARIO / CONFIDENTIAL CLIENT' : study.discipline;
-  const content = dialog.querySelector('.case-dialog-body'); content.replaceChildren();
-
-  const lead = element('p', 'case-detail-lead', study.sectionLead || study.summary);
-  content.append(lead);
-
-  if (study.benchmarkStats?.length) {
-    const stats = element('div', 'case-detail-stats');
-    study.benchmarkStats.forEach(stat => {
-      const card = element('div', 'case-detail-stat');
-      card.append(element('strong', '', stat.value), element('span', '', stat.label));
-      stats.append(card);
-    });
-    content.append(stats);
-  }
-
-  const visual = element('div', 'case-detail-visual', 'SHOPIFY / EXPERIENCE SYSTEM');
-  visual.append(element('span', 'case-detail-visual-orbit', 'DISCOVER  →  CONSIDER  →  CHECKOUT'));
-  visual.append(element('span', 'case-detail-visual-core', 'THE\nCOMMERCE\nREFRAME'));
-  content.append(visual);
-
-  for (const [label, text] of [['The challenge', study.challenge], ['The solution', study.approach], ['The deliverables', study.deliverables.join(' / ')], ['The modeled impact', study.outcome]]) {
-    const block = element('section', 'case-detail-block');
-    block.append(element('h3', '', label), element('p', '', text)); content.append(block);
-  }
-  const disclosure = element('p', 'case-detail-disclosure', study.disclosure || 'Benchmark-informed scenario. Figures are industry references or modeled planning ranges.');
-  content.append(disclosure);
-  dialog.showModal();
-});
 dialog.querySelector('[data-case-close]').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => trigger?.focus({preventScroll:true}));
 dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
