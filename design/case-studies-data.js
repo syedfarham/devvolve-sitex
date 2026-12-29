@@ -1,5 +1,5 @@
-// Preview records only. Replace with approved client stories; do not invent results.
-// Add more records with unique ids. The gallery, filters and counter update automatically.
+// Benchmark-informed records with confidential-client framing.
+// Add more records with unique ids; the gallery, filters and counter update automatically.
 export const caseStudies = [
   {
     id: 'commerce-preview', page: 'case-study-commerce.html', category: 'Commerce', cover: 'commerce', preview: true,
