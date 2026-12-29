@@ -1,0 +1,21 @@
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const menu = document.querySelector('.menu-toggle');
+const nav = document.querySelector('#navigation');
+menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); nav.classList.toggle('open', open); });
+nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {menu.setAttribute('aria-expanded','false');nav.classList.remove('open');}));
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && nav.classList.contains('open')) {nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus();} });
+const motion = document.querySelector('#motion');
+let paused = reducedMotion.matches;
+function setMotion() {document.documentElement.classList.toggle('motion-paused',paused);motion.setAttribute('aria-pressed',String(paused));motion.textContent=paused?'Resume motion ▷':'Pause motion Ⅱ';}
+setMotion(); motion.addEventListener('click',()=>{paused=!paused;setMotion();});
+reducedMotion.addEventListener('change', e => {paused=e.matches;setMotion();});
+const hero = document.querySelector('.hero');
+hero.addEventListener('pointermove',e=>{if(paused || reducedMotion.matches || e.pointerType==='touch')return;const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',`${((e.clientX-r.left)/r.width-.5)*22}px`);hero.style.setProperty('--my',`${((e.clientY-r.top)/r.height-.5)*16}px`);});
+hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx','0px');hero.style.setProperty('--my','0px');});
+document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{const checkbox=[...document.querySelectorAll('input[name=services]')].find(input=>input.value===link.dataset.service);if(checkbox)checkbox.checked=true;}));
+const briefDialog=document.querySelector('#brief-dialog');
+document.querySelector('#contact-form').addEventListener('submit',e=>{e.preventDefault();const data=new FormData(e.currentTarget);const name=String(data.get('name')).trim();const message=String(data.get('message')).trim();if(!name||!message){document.querySelector('.form-status').textContent='Please enter your name and a short project description.';return;}document.querySelector('.form-status').textContent='';document.querySelector('#brief-text').textContent=`PROJECT ENQUIRY\n\nName: ${name}\nEmail: ${data.get('email')}\nServices: ${data.getAll('services').join(', ') || 'To discuss'}\n\n${message}`;document.querySelector('#copy-status').textContent='';briefDialog.showModal();});
+document.querySelector('#copy-brief').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.querySelector('#brief-text').textContent);document.querySelector('#copy-status').textContent='Copied to your clipboard.';}catch{document.querySelector('#copy-status').textContent='Clipboard access is unavailable. Select and copy the brief above.';}});
+document.querySelector('#privacy-open').addEventListener('click',()=>document.querySelector('#privacy-dialog').showModal());
+document.querySelectorAll('.dialog-close').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
+document.querySelector('#year').textContent=new Date().getFullYear();

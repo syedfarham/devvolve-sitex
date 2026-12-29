@@ -1,0 +1,1 @@
+{"name":"devvolve-design","private":true,"type":"module","scripts":{"preview":"node tools/preview.mjs","vendor":"node tools/vendor.mjs"},"dependencies":{"three":"0.180.0"}}
