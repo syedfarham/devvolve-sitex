@@ -125,12 +125,33 @@ open.addEventListener('click', () => {
   const study = visible[active]; if (!study) return;
   trigger = document.activeElement;
   dialog.querySelector('#case-dialog-title').textContent = study.title;
-  dialog.querySelector('.case-dialog-label').textContent = study.preview ? 'LAYOUT PREVIEW / NO CLIENT RESULTS CLAIMED' : study.discipline;
+  dialog.querySelector('.case-dialog-label').textContent = study.preview ? 'BENCHMARK-INFORMED SCENARIO / CONFIDENTIAL CLIENT' : study.discipline;
   const content = dialog.querySelector('.case-dialog-body'); content.replaceChildren();
-  for (const [label, text] of [['The challenge', study.challenge], ['The approach', study.approach], ['The deliverables', study.deliverables.join(' / ')], ['The outcome', study.outcome]]) {
+
+  const lead = element('p', 'case-detail-lead', study.sectionLead || study.summary);
+  content.append(lead);
+
+  if (study.benchmarkStats?.length) {
+    const stats = element('div', 'case-detail-stats');
+    study.benchmarkStats.forEach(stat => {
+      const card = element('div', 'case-detail-stat');
+      card.append(element('strong', '', stat.value), element('span', '', stat.label));
+      stats.append(card);
+    });
+    content.append(stats);
+  }
+
+  const visual = element('div', 'case-detail-visual', 'SHOPIFY / EXPERIENCE SYSTEM');
+  visual.append(element('span', 'case-detail-visual-orbit', 'DISCOVER  →  CONSIDER  →  CHECKOUT'));
+  visual.append(element('span', 'case-detail-visual-core', 'THE\nCOMMERCE\nREFRAME'));
+  content.append(visual);
+
+  for (const [label, text] of [['The challenge', study.challenge], ['The solution', study.approach], ['The deliverables', study.deliverables.join(' / ')], ['The modeled impact', study.outcome]]) {
     const block = element('section', 'case-detail-block');
     block.append(element('h3', '', label), element('p', '', text)); content.append(block);
   }
+  const disclosure = element('p', 'case-detail-disclosure', study.disclosure || 'Benchmark-informed scenario. Figures are industry references or modeled planning ranges.');
+  content.append(disclosure);
   dialog.showModal();
 });
 dialog.querySelector('[data-case-close]').addEventListener('click', () => dialog.close());

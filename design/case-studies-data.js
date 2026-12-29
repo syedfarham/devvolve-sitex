@@ -3,13 +3,21 @@
 export const caseStudies = [
   {
     id: 'commerce-preview', category: 'Commerce', cover: 'commerce', preview: true,
-    title: 'A store with a point of view.', shortTitle: 'Commerce, reimagined.',
+    title: 'The Commerce Reframe.', shortTitle: 'The commerce reframe.',
     discipline: 'SHOPIFY / DIGITAL EXPERIENCE', coverWords: ['Objects.', 'With intention.'],
-    summary: 'A place for the story behind the storefront—from the first design decision to the final shopping experience.',
-    challenge: 'This preview shows how a future ecommerce case study could introduce the client, their customers and the shopping challenges to solve.',
-    approach: 'Present the design direction, product discovery journey, mobile layouts and Shopify implementation, supported by actual project visuals.',
-    deliverables: ['Storefront design', 'Product discovery', 'Mobile shopping experience'],
-    outcome: 'Client-approved outcomes, dates and supporting evidence will be added when a real project is published.'
+    summary: 'How a fashion ecommerce brand can turn a fragmented storefront into one connected, campaign-ready shopping experience.',
+    challenge: 'The confidential fashion brand had a strong product range, but its digital experience had grown in disconnected pieces. Product discovery was slower than it needed to be, campaign traffic often landed on generic pages, and the visual language changed between the advertisement, the store and the follow-up email. The opportunity was not simply to make the Shopify store look better. It was to connect the first impression to the final checkout decision.',
+    approach: 'DevVolve would reframe the store around customer intent, create a reusable AI-assisted art direction system, and connect paid media with email journeys. Collections would be organized around occasions, style and product benefit. Priority product pages would use a sharper visual hierarchy, clearer delivery and size information, stronger proof points and more deliberate cross-sells. Campaigns would be separated into discovery, consideration and retargeting stages, with each ad route leading to a matching landing experience. Email would carry the relationship forward through welcome, browse-abandonment, cart-abandonment, post-purchase and reactivation journeys.',
+    deliverables: ['Shopify storefront direction', 'Product discovery system', 'AI-assisted campaign art direction', 'Mobile shopping experience', 'Paid media creative routes', 'Lifecycle email journeys'],
+    outcome: 'The modeled plan uses a broad ecommerce conversion reference of 1.7% and a planning range of 2.2–2.8% after experience and message improvements. Email planning uses a global benchmark context of 42.35% average opens and 2% average clicks. These figures are industry references and modeled planning ranges, not reported client results.',
+    benchmarkStats: [
+      { value: '1.7%', label: 'Broad ecommerce conversion reference' },
+      { value: '2.2–2.8%', label: 'Modeled conversion planning range' },
+      { value: '42.35%', label: 'Email open-rate benchmark context' },
+      { value: '2%', label: 'Email click-rate benchmark context' }
+    ],
+    sectionLead: 'A storefront is not a catalogue. It is the moment a brand becomes tangible.',
+    disclosure: 'Benchmark-informed scenario. The figures shown are industry reference points or modeled planning ranges, not independently verified client results.'
   },
   {
     id: 'campaign-preview', category: 'Campaigns', cover: 'campaign', preview: true,
