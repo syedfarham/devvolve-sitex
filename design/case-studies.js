@@ -39,10 +39,12 @@ function makeCover(study, index) {
     art.append(headline);
     if (study.cover === 'commerce') {
       const products = element('div', 'case-products');
-      products.append(element('i', 'case-vase'), element('i', 'case-vase second'));
+      products.append(element('i', 'case-product case-product-bag'), element('i', 'case-product case-product-shirt'), element('i', 'case-product case-product-box'));
       art.append(products, element('span', 'case-art-caption', study.coverCaption || 'A STOREFRONT DESIGN EXPLORATION'));
     } else if (study.cover === 'campaign') {
-      art.append(element('span', 'case-type-echo', 'apart.'), element('span', 'case-art-caption', study.coverCaption || 'A CAMPAIGN DESIGN EXPLORATION'));
+      const campaignGrid = element('div', 'case-campaign-grid');
+      campaignGrid.append(element('i', 'campaign-tile tile-a', '01'), element('i', 'campaign-tile tile-b', '02'), element('i', 'campaign-tile tile-c', '03'));
+      art.append(element('span', 'case-type-echo', 'apart.'), campaignGrid, element('span', 'case-art-caption', study.coverCaption || 'A CAMPAIGN DESIGN EXPLORATION'));
     } else {
       const answer = element('div', 'case-answer');
       answer.append(element('span', '', '⌕  Your expertise. Their next question.'), element('strong', '', 'The answer starts with you.'), element('small', '', 'CONTENT  →  CONTEXT  →  DISCOVERY'));
