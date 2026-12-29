@@ -31,6 +31,20 @@ const stories = {
 const key = document.body.dataset.caseStudy;
 const story = stories[key] || stories.commerce;
 const set = (selector, value) => { const node = document.querySelector(selector); if (node) node.textContent = value; };
+const sections = document.querySelectorAll('.case-page-section');
+sections[0]?.setAttribute('id', 'challenge');
+sections[1]?.setAttribute('id', 'solution');
+document.querySelector('.case-page-disclosure')?.setAttribute('id', 'disclosure');
+const header = document.querySelector('.case-page-nav');
+if (header && !header.querySelector('.case-page-rail')) {
+  const rail = document.createElement('nav');
+  rail.className = 'case-page-rail';
+  rail.setAttribute('aria-label', 'Case study sections');
+  [['challenge', 'Challenge'], ['solution', 'Solution'], ['deliverables', 'Deliverables'], ['disclosure', 'Disclosure']].forEach(([id, label]) => {
+    const link = document.createElement('a'); link.href = `#${id}`; link.textContent = label; rail.append(link);
+  });
+  header.append(rail);
+}
 set('[data-story-number]', story.number);
 set('[data-story-discipline]', story.discipline);
 set('[data-story-title]', story.title);
