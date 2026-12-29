@@ -23,20 +23,20 @@ export const caseStudies = [
     id: 'campaign-preview', page: 'case-study-campaigns.html', category: 'Campaigns', cover: 'campaign', preview: true,
     title: 'A campaign worth stopping for.', shortTitle: 'Attention, by design.',
     discipline: 'PAID MEDIA / AI-ASSISTED CREATIVE', coverWords: ['Stand', 'apart.'], coverCaption: 'B2B SAAS / CAMPAIGN SYSTEM',
-    summary: 'The thinking behind the attention. A space to connect audience insight, art direction and campaign execution.',
-    challenge: 'Use this space to explain a real campaign objective, the audience and the constraints—not simply display an ad.',
-    approach: 'Walk through the message, creative explorations, channel choices and testing decisions with approved campaign assets.',
-    deliverables: ['Campaign strategy', 'Creative direction', 'Ad variations'],
-    outcome: 'Verified campaign results and their measurement period will appear here. This preview contains no performance claims.'
+    summary: 'How a SaaS growth team can connect audience insight, art direction and campaign execution into one clearer path to action.',
+    challenge: 'The confidential SaaS brand had a valuable product, but paid attention was not becoming enough qualified demand. Campaigns generated clicks while broad messaging, generic landing pages and disconnected follow-up left prospects unsure why the product mattered to their specific situation.',
+    approach: 'Organize discovery, consideration and retargeting creative around audience intent, connect every ad to a focused landing page, and use email to educate prospects, answer objections and create a deliberate route to a sales conversation.',
+    deliverables: ['Audience and message architecture', 'Campaign creative routes', 'Landing-page direction', 'Email nurture sequence', 'Testing and optimization framework'],
+    outcome: 'Modeled against a 3.8% SaaS landing-page median reference and a 5.1% SaaS Google Ads median reference. These are industry references, not reported client results.'
   },
   {
     id: 'discovery-preview', page: 'case-study-discovery.html', category: 'Discovery', cover: 'discovery', preview: true,
     title: 'Expertise, easier to discover.', shortTitle: 'From search to discovery.',
     discipline: 'SEO / GENERATIVE ENGINE OPTIMIZATION', coverWords: ['Be found.', 'Be understood.'], coverCaption: 'PROFESSIONAL SERVICES / DISCOVERY SYSTEM',
-    summary: 'A story about making expertise accessible—through content, structure and a connected discovery strategy.',
-    challenge: 'Introduce the real search visibility or content problem, the starting point and the intended audience.',
-    approach: 'Show the research, technical priorities and content changes, using real examples to explain what was delivered.',
-    deliverables: ['Search strategy', 'Content architecture', 'Answer-led content'],
-    outcome: 'Add substantiated outcomes with baseline, timeframe and sources. Rankings and AI citations are not guaranteed.'
+    summary: 'How a professional-services firm can make its expertise clearer to search engines, answer engines and the people making the decision.',
+    challenge: 'The confidential firm had deep expertise, but its website described the business from the inside out. Service pages explained what the company offered without answering the practical questions prospects ask before they enquire.',
+    approach: 'Rebuild the information architecture around customer problems and decision stages, using service hubs, question-led content, comparison pages, structured definitions and stronger internal linking. Generative Engine Optimization would make the firm’s entities and expertise easier for AI-powered answer engines to understand.',
+    deliverables: ['Search-intent audit', 'Content architecture', 'Technical SEO priorities', 'Answer-led service content', 'Entity and structured-information system'],
+    outcome: 'A 6–12 month evaluation window is used for search visibility planning. Rankings and AI citations are not guaranteed; progress would be measured through qualified impressions, high-intent visits and enquiry actions.'
   }
 ];
